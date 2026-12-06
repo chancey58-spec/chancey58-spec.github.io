@@ -3,3 +3,5 @@ Allow: /
 
 # 密碼頁與老師專區已在頁面內加上 noindex，所以這裡不封鎖，讓 Google 能讀到 noindex 標記。
 Sitemap: https://chancey58-spec.github.io/sitemap.xml
+# 數學教材教法課程網站（另一個 repo）的網站地圖。搜尋引擎只讀網域根目錄的 robots.txt，所以要寫在這裡。
+Sitemap: https://chancey58-spec.github.io/math-pedagogy/sitemap.xml
