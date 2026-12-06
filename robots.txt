@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 密碼頁與老師專區已在頁面內加上 noindex，所以這裡不封鎖，讓 Google 能讀到 noindex 標記。
+Sitemap: https://chancey58-spec.github.io/sitemap.xml

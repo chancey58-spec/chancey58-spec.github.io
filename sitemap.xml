@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 陳靜姿校長三個公開網站的網站地圖。新增或修改公開頁面時，在這裡加一筆或更新 lastmod 日期。密碼頁與老師專區不列入。 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://chancey58-spec.github.io/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/elementary/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/jh/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/parent/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/elementary/handbook.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/jh/handbook.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/parent/handbook.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/elementary/handbook.pdf</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/jh/handbook.pdf</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/money-garden/parent/handbook.pdf</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/training/guide.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/training/aesthetics.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/training/farming.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/training/international.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/training/local.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/training/maker.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/training/reading.html</loc><lastmod>2026-12-06</lastmod></url>
+</urlset>
