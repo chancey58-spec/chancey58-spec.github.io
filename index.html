@@ -26,7 +26,14 @@
 <meta property="og:title" content="陳靜姿校長｜教育實踐與課程研究空間（素養課程・課程評鑑・理財與 SEL 教育）">
 <meta property="og:description" content="深耕素養導向課程設計、賦權式課程評鑑與 SEL 社會情緒學習，陪伴親師生共創有溫度的教育現場。">
 <meta property="og:url" content="https://chancey58-spec.github.io/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://chancey58-spec.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="陳靜姿校長｜教育實踐與課程研究空間">
+<link rel="icon" type="image/png" sizes="32x32" href="https://chancey58-spec.github.io/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://chancey58-spec.github.io/icon-192.png">
+<link rel="apple-touch-icon" href="https://chancey58-spec.github.io/apple-touch-icon.png">
 <meta name="twitter:title" content="陳靜姿校長｜教育實踐與課程研究空間">
 <meta name="twitter:description" content="素養課程・課程評鑑・理財與 SEL 教育｜兩大公益教學系統與研習講座邀約">
 
@@ -95,7 +102,6 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
   -webkit-font-smoothing:antialiased;
-  -webkit-user-select:none;user-select:none;
 }
 input,textarea,select,.allow-copy,.allow-copy *{-webkit-user-select:text;user-select:text}
 a{color:inherit}
@@ -179,6 +185,8 @@ section{scroll-margin-top:80px}
 .engine .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .text-link{font-size:.93rem;color:var(--navy);font-weight:500;text-decoration:none;border-bottom:1px dashed rgba(30,58,138,.4)}
 .text-link:hover{border-bottom-style:solid}
+.trainee-link{font-size:.8rem;color:var(--muted);text-decoration:none;border-bottom:1px dotted rgba(91,100,116,.5)}
+.trainee-link:hover,.trainee-link:focus-visible{color:var(--navy);border-bottom-style:solid}
 
 /* 講座菜單 */
 .talks-bg{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.7) 20%,rgba(255,255,255,.7) 80%,rgba(255,255,255,0))}
@@ -293,13 +301,27 @@ footer{padding:48px 0 56px;color:var(--muted);font-size:.9rem}
         </article>
         <article class="stat reveal">
           <h3>🧭 賦權式評鑑</h3>
-          <p>首創「評課程、不評老師・五步走與用尺改課程」實戰工具</p>
+          <p>秉持「評課程、不評老師」，實踐並發展出五步走與用尺改課程工具</p>
         </article>
         <article class="stat reveal">
           <h3>🌱 跨領域素養課程</h3>
           <p>建置國小・國中・家長三版本理財與 SEL 數位學習系統</p>
         </article>
       </div>
+
+      <!-- ===== 【可查證經歷預留位置】=====
+           請校長提供可公開、可查證的經歷後，把下面整段的註解記號拿掉並填入，例如：
+           ・現職與年資（可只寫「○○縣公立國小校長，服務教育界○年」，不一定要寫校名）
+           ・曾任講師的研習或講座（主辦單位、年份、主題）
+           ・輔導團、課程督學或審查委員等身分（單位、期間）
+           ・發表的文章、論文或獲獎（名稱、年份）
+      <div class="creds reveal" style="margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)">
+        <h3 style="margin:0 0 8px;font-family:var(--serif);color:var(--navy)">📌 經歷與實踐紀錄</h3>
+        <ul style="margin:0;padding-left:1.2em;color:var(--muted)">
+          <li>（待填）</li>
+        </ul>
+      </div>
+      ===== 【可查證經歷預留位置】結束 ===== -->
     </div>
   </section>
 
@@ -351,7 +373,7 @@ footer{padding:48px 0 56px;color:var(--muted);font-size:.9rem}
             <p>告別空洞照片集！提供「課程評鑑五步走學習單」、「用尺改課程 Rubrics 規準」與在地、閱讀、國際、食農、創課、美學六大領域改進前後實戰對照。</p>
             <div class="row">
               <a class="btn btn-primary" href="https://chancey58-spec.github.io/training/guide.html">瀏覽公開實戰案例 →</a>
-              <a class="text-link" href="https://chancey58-spec.github.io/training/">🔑 研習學員密碼入口</a>
+              <a class="trainee-link" href="https://chancey58-spec.github.io/training/">🔑 研習學員專用（需現場密碼）</a>
             </div>
           </div>
         </article>
@@ -410,8 +432,8 @@ footer{padding:48px 0 56px;color:var(--muted);font-size:.9rem}
     </div>
   </section>
 
-  <!-- ===== 導覽影片預留區 ===== -->
-  <section class="section" id="videos">
+  <!-- ===== 導覽影片預留區（目前用 hidden 暫時隱藏；影片上線、換好 iframe 後，刪掉下一行的 hidden 就會顯示）===== -->
+  <section class="section" id="videos" hidden>
     <div class="wrap">
       <span class="eyebrow">VIDEO TOUR</span>
       <h2>🎬 3 分鐘快速導覽：帶您走進兩大教學與評鑑現場</h2>
@@ -478,7 +500,7 @@ footer{padding:48px 0 56px;color:var(--muted);font-size:.9rem}
     <div class="license">
       <span class="cc" aria-hidden="true">CC</span>
       <div>
-        <h3>全國教育共好｜CC BY-NC-SA 4.0 公益授權</h3>
+        <h3>教育共好｜CC BY-NC-SA 4.0 公益授權</h3>
         <p>本站所有公開教學與評鑑資源均採 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh_TW" rel="license noopener" target="_blank">CC BY-NC-SA 4.0（姓名標示－非商業性－相同方式分享）</a>授權，歡迎全台親師生與學校課發會免費運用；轉載或改作請標示「陳靜姿校長」並附上本站網址，且不得作商業用途。</p>
         <p style="margin-top:8px">聯絡信箱：<a class="allow-copy" href="mailto:chancey5818@gmail.com">chancey5818@gmail.com</a>（歡迎各校教師增能研習邀約、課程交流與案例共創投稿）</p>
       </div>
@@ -488,47 +510,7 @@ footer{padding:48px 0 56px;color:var(--muted);font-size:.9rem}
 </footer>
 
 <script>
-/* © 陳靜姿校長原創教育資源｜CC BY-NC-SA 4.0｜CHANCEY-PRINCIPAL-HUB-2026-ORIGINAL
-   防整頁隨意複製：攔截右鍵選單與 Ctrl+A／Ctrl+C／Ctrl+U，輸入框與 .allow-copy 區塊不受限；
-   連結與按鈕點擊不受影響 */
-(function(){
-  var MSG='© 陳靜姿校長原創教育資源（CC BY-NC-SA 4.0）｜歡迎學校公益採用，請勿整頁複製或商業轉載';
-  var t, timer;
-  function toast(){
-    if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t);}
-    t.textContent=MSG; t.classList.add('show');
-    clearTimeout(timer); timer=setTimeout(function(){t.classList.remove('show');},3200);
-  }
-  function editable(el){
-    return el && el.closest && el.closest('input,textarea,select,[contenteditable="true"]');
-  }
-  function inAllow(node){
-    if(!node) return false;
-    var el=node.nodeType===1?node:node.parentElement;
-    return !!(el && el.closest && el.closest('.allow-copy'));
-  }
-  function selectionAllowed(){
-    var s=window.getSelection&&window.getSelection();
-    if(!s||s.isCollapsed) return false;
-    return inAllow(s.anchorNode)&&inAllow(s.focusNode);
-  }
-  document.addEventListener('contextmenu',function(e){
-    if(editable(e.target)||inAllow(e.target)) return;
-    e.preventDefault(); toast();
-  });
-  document.addEventListener('keydown',function(e){
-    if(!(e.ctrlKey||e.metaKey)) return;
-    var k=(e.key||'').toLowerCase();
-    if(k!=='a'&&k!=='c'&&k!=='u') return;
-    if(editable(e.target)) return;
-    if(k==='c'&&selectionAllowed()) return;
-    e.preventDefault(); toast();
-  });
-  document.addEventListener('copy',function(e){
-    if(editable(e.target)||selectionAllowed()) return;
-    e.preventDefault(); toast();
-  });
-})();
+/* © 陳靜姿校長原創教育資源｜CC BY-NC-SA 4.0｜CHANCEY-PRINCIPAL-HUB-2026-ORIGINAL */
 
 /* 捲動進場動畫 */
 (function(){
@@ -587,6 +569,36 @@ footer{padding:48px 0 56px;color:var(--muted);font-size:.9rem}
     b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy()});
     a.insertAdjacentElement('afterend',b);
   }
+})();
+</script>
+<script id="cpa-script">
+/* 複製自動附出處（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
+   本頁文字可以自由選取與複製；一次複製超過 20 個字時，貼上的內容最後會自動附上出處與網址。
+   輸入框、文字框，以及「一鍵複製」「複製信箱」「複製全部成績」等按鈕複製的內容都不受影響。 */
+(function(){
+  var PAGE='陳靜姿校長｜教育實踐與課程研究空間', MIN=20;
+  function inField(n){
+    if(n&&n.nodeType!==1)n=n.parentElement;
+    return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'));
+  }
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  document.addEventListener('copy',function(e){
+    try{
+      var a=document.activeElement;
+      if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+      var s=window.getSelection&&window.getSelection();
+      if(!s||s.isCollapsed||!s.rangeCount||inField(s.anchorNode)||inField(s.focusNode))return;
+      var text=s.toString();
+      if(text.replace(/\s/g,'').length<MIN||!e.clipboardData)return;
+      var url=location.href.split('#')[0];
+      var src='— 出處：陳靜姿校長《'+PAGE+'》'+url+'（CC BY-NC-SA 4.0）';
+      var box=document.createElement('div');
+      for(var i=0;i<s.rangeCount;i++)box.appendChild(s.getRangeAt(i).cloneContents());
+      e.clipboardData.setData('text/plain',text+'\n\n'+src);
+      e.clipboardData.setData('text/html',box.innerHTML+'<p>'+esc(src)+'</p>');
+      e.preventDefault();
+    }catch(err){}
+  });
 })();
 </script>
 <!-- 列印頁尾版權署名（螢幕不顯示，只在列印時出現於頁面最底部） -->
