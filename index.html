@@ -779,3 +779,104 @@
             <li><strong>課程評鑑五步走：</strong>從對準目標、設計任務、蒐集證據、AI 協助覆核到回饋修正，依學習單產出有證據的結果。</li>
             <li><strong>SEL 融入成效檢核：</strong>把自我覺察、自我管理、社會覺察、人際技巧、負責任的決定寫進規準向度。</li>
           </ul>
+        </div>
+      </div>
+
+      <div class="tip-switcher">
+        <div class="tip-text" id="stmtTipText">▸ 原著痛點反問：「讀了五十本書，孩子的思考有變深嗎？」（從閱讀數量到深層思考的質性證據）</div>
+        <div class="tip-btns">
+          <button type="button" class="btn-mini" onclick="nextStmtTip()">換一題領域反問</button>
+          <button type="button" class="btn-mini" onclick="copyStmtTip()">複製這句提問</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 課程檢核提示詞（已整合三大子網頁核心框架） -->
+    <section id="ai-prompt">
+      <div class="section-header">
+        <div class="section-kicker">AI Co-Planning Prompt</div>
+        <h2>跨領域全能版｜AI 課程檢核與共備新指令（一鍵複製）</h2>
+        <p>整合《校訂課程評鑑實戰網》、《金錢的秘密基地》與《國小數學教材教法》精髓，貼到 ChatGPT 或 Gemini 即可協助檢視課程設計。</p>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>✨ 評課程不評老師 × 用尺改課程 × CPA 與 SEL 全能檢核指令</span>
+          <button type="button" class="btn-mini" onclick="copyPrompt()">一鍵複製完整新指令</button>
+        </div>
+        <div id="promptContent">請扮演一位熟悉 108 課綱與陳靜姿校長《校訂課程評鑑實戰網》（評課程、不評老師，讓證據說話）、《金錢的秘密基地》（理財與 SEL 素養）及《國小數學教材教法》（破除算則記憶與關鍵字解題迷思）的國小課程顧問。
+
+請嚴格依據我下方貼上的【課程計畫／教案／學習單文本】進行溫和且精準的檢核，不要虛構文本未提及的內容：
+
+1.【課程本質與目標對齊度（評課程、不評老師）】：
+   • 檢視本課程是否停留在「背誦記憶或活動熱鬧」（例如只背地名、只有插秧或布置的熱鬧照片），還是真正對準核心素養與學生的真實能力表現？
+   • 若為數學相關單元，請額外檢核是否具備「具體－圖像－符號（CPA）」表徵轉換，且無「關鍵字解題陷阱」或直接灌輸口訣。
+
+2.【用尺改課程：三等第評量規準（Rubrics）與學習證據】：
+   • 這堂課能蒐集到哪些具體的「學生學習證據」與歷程紀錄？
+   • 請幫我設計一份簡明的三等第評量規準（優良 85–100 分／尚可 70–84 分／待改進 69 分以下），把「好」說清楚，作為全學年共通的尺。
+
+3.【SEL 融入成效與下一輪課程微調提問】：
+   • 如何將 SEL 五大核心（自我覺察、自我管理、社會覺察、人際技巧、負責任的決定）自然寫進評量向度，看見孩子的成長？
+   • 請提供 2 個聚焦「優化下一輪課程設計」與「思考層次追問（如：為什麼、怎麼知道）」的課發會共備討論提問。
+
+【請在此貼上您的課程文本】：</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>© 2026 設計者：陳靜姿校長製作</strong> ｜ 授權：CC BY-NC-SA 4.0（姓名標示－非商業性－相同方式分享，歡迎非商業改作）</p>
+      <p>歡迎指教與研習交流：<a href="mailto:chancey5818@gmail.com" style="color: var(--primary); font-weight: 700;">chancey5818@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <div id="toast">已複製到剪貼簿！</div>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function copyPack(elementId, successMsg) {
+      const text = document.getElementById(elementId).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(successMsg);
+      });
+    }
+
+    let tipIndex = 0;
+    const tips = [
+      "▸ 原著痛點反問：「讀了五十本書，孩子的思考有變深嗎？」（從閱讀數量到深層思考的質性證據）",
+      "▸ 原著痛點反問：「視訊時學生只會說 Hello，算不算跨文化溝通？」（跨文化溝通與任務表現規準）",
+      "▸ 原著痛點反問：「作品會動就好？除錯的過程誰看見了？」（實作歷程與除錯能力的規準設計）",
+      "▸ 原著痛點反問：「學生背得出十個地名，就代表他會介紹家鄉嗎？」（從背誦地名到真實導覽的能力評量）"
+    ];
+
+    function nextStmtTip() {
+      tipIndex = (tipIndex + 1) % tips.length;
+      document.getElementById("stmtTipText").textContent = tips[tipIndex];
+    }
+
+    function copyStmtTip() {
+      const text = document.getElementById("stmtTipText").textContent.replace("▸ 原著痛點反問：", "").trim();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("已複製《校訂課程評鑑實戰網》原著提問！");
+      });
+    }
+
+    function copyPrompt() {
+      const promptText = document.getElementById("promptContent").textContent.trim();
+      navigator.clipboard.writeText(promptText).then(() => {
+        showToast("已複製跨領域全能版 AI 檢核新指令！");
+      });
+    }
+  </script>
+</body>
+</html>
