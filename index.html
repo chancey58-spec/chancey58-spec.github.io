@@ -12,40 +12,37 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="公立國小陳靜姿校長教育實踐與課程研究空間：深耕素養導向課程設計、賦權式課程評鑑、理財與 SEL 社會情緒學習及國小數學教材教法，全站免費免登入公益分享。" />
-  <title>陳靜姿校長｜教育實踐與課程研究空間（素養課程・賦權式評鑑・理財與 SEL）</title>
+  <meta name="description" content="公立國小陳靜姿校長教育實踐與課程研究空間：深耕素養導向課程設計、校訂課程評鑑實戰（評課程、不評老師）、《金錢的秘密基地》理財與 SEL、國小數學教材教法，全站免費免登入公開。" />
+  <title>陳靜姿校長｜教育實踐與課程研究空間（校訂課程評鑑・金錢的秘密基地・數學教材教法）</title>
   <style>
     :root {
       --bg-page: #faf8f5;
       --bg-card: #ffffff;
       --bg-soft: #f2f6f5;
-      --primary: #2f6f65;
-      --primary-dark: #23554d;
+      --primary: #246f65;
+      --primary-dark: #19524a;
       --primary-light: #e7f2f0;
       --accent: #d97742;
       --accent-light: #fdf1ea;
       --text-main: #282c2a;
       --text-sub: #58615d;
-      --border: #e1e6e3;
+      --border: #e3e7e5;
+      --shadow: 0 6px 20px rgba(36, 111, 101, 0.07);
       --radius: 16px;
-      --shadow: 0 6px 22px rgba(40, 44, 42, 0.06);
     }
 
     * {
       box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.65;
-      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -54,221 +51,186 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* 1. 頂部導覽列 */
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(250, 248, 245, 0.95);
+    /* 頂部導覽列 */
+    header {
+      background: rgba(250, 248, 245, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .nav-inner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 68px;
-      flex-wrap: wrap;
+      align-items: center;
+      height: 64px;
+      gap: 12px;
     }
 
     .brand {
       font-weight: 700;
-      font-size: 18px;
+      font-size: 1.05rem;
       color: var(--primary);
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
+    .brand-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 15px;
+      gap: 18px;
+      font-size: 0.92rem;
+      color: var(--text-sub);
     }
 
-    .nav-links a:not(.btn):hover {
+    .nav-links a:hover {
       color: var(--primary);
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      border: 1.5px solid transparent;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .btn-primary {
+    .btn-nav-cta {
       background: var(--primary);
-      color: #ffffff;
+      color: #fff !important;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.2s;
     }
 
-    .btn-primary:hover {
+    .btn-nav-cta:hover {
       background: var(--primary-dark);
     }
 
-    .btn-outline {
-      background: #ffffff;
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .btn-outline:hover {
-      background: var(--primary-light);
-    }
-
-    /* 2. Hero 主視覺區 */
+    /* 主視覺 Hero */
     .hero {
-      padding: 40px 0 32px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .hero-main {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 52px 0 36px;
+      text-align: center;
     }
 
     .hero-tag {
       display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 600;
-      font-size: 14px;
-      padding: 5px 12px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
-      align-self: flex-start;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      margin: 0 0 12px;
-      font-size: 31px;
-      line-height: 1.32;
-    }
-
-    .hero p.lead {
-      margin: 0 0 16px;
-      color: var(--text-sub);
-    }
-
-    .promise-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 14px;
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .quote-box {
-      background: var(--bg-soft);
-      border-left: 4px solid var(--primary);
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-      font-size: 15px;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      line-height: 1.3;
       color: var(--text-main);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 740px;
+      margin: 0 auto 26px;
+      color: var(--text-sub);
+      font-size: 1.05rem;
     }
 
     .hero-actions {
       display: flex;
-      gap: 12px;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
     }
 
-    .hero-side {
-      background: linear-gradient(155deg, #2f6f65 0%, #3d877b 100%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-side h2 {
-      margin: 8px 0 10px;
-      font-size: 22px;
-      line-height: 1.35;
-    }
-
-    .quick-demo-box {
-      background: rgba(255, 255, 255, 0.14);
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-      font-size: 14px;
-    }
-
-    .quick-demo-box select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
       border: none;
-      margin-top: 6px;
-      font-size: 14px;
-      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(36, 111, 101, 0.22);
+      transition: transform 0.15s, background 0.2s;
     }
 
-    /* 區塊通用 */
-    section.block {
-      padding: 34px 0;
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-light);
+    }
+
+    /* 區塊共用標題 */
+    section {
+      padding: 36px 0;
     }
 
     .section-header {
-      margin-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
     .section-header h2 {
-      margin: 0 0 6px;
-      font-size: 24px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
     }
 
     .section-header p {
-      margin: 0;
       color: var(--text-sub);
-      font-size: 16px;
+      font-size: 0.96rem;
+      margin-top: 4px;
     }
 
+    /* 四大主題平台卡片 */
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
     }
 
@@ -277,505 +239,588 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .role-pill {
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .card-badge {
       display: inline-block;
-      font-size: 13px;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-light);
       padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      align-self: flex-start;
-    }
-
-    .sys-path {
-      font-size: 13px;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 4px 10px;
       border-radius: 8px;
-      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
       margin-bottom: 10px;
-      font-weight: 600;
-      align-self: flex-start;
+      width: fit-content;
     }
 
     .card h3 {
-      margin: 0 0 8px;
-      font-size: 19px;
-      line-height: 1.35;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
     }
 
     .card p {
-      margin: 0 0 14px;
+      font-size: 0.92rem;
       color: var(--text-sub);
-      font-size: 15px;
+      margin-bottom: 16px;
     }
 
-    .bullet-list {
-      margin: 0 0 18px;
-      padding-left: 18px;
-      font-size: 14px;
+    .card-link {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 原著精華一鍵複製卡區塊 */
+    .toolkit-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--primary-light);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .pack-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pack-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pack-tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .pack-source-badge {
+      font-size: 0.74rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .pack-item h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-top: 6px;
       color: var(--text-main);
     }
 
-    .bullet-list li {
-      margin-bottom: 6px;
-    }
-
-    .mini-sandbox {
-      background: var(--bg-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 14px;
-    }
-
-    .mini-sandbox select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      margin-top: 6px;
+    .pack-preview {
       background: #fff;
+      border: 1px dashed #cbd5d1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      white-space: pre-line;
+      max-height: 165px;
+      overflow-y: auto;
+      line-height: 1.65;
     }
 
-    .mini-result {
-      margin-top: 8px;
-      color: var(--primary-dark);
-      font-weight: 600;
-      font-size: 14px;
+    .pack-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
 
-    /* 改進前後對照雙欄 */
-    .compare-box {
+    .btn-copy-pack {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.2s;
+      flex: 1;
+    }
+
+    .btn-copy-pack:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-source-link {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .btn-source-link:hover {
+      background: var(--primary-light);
+    }
+
+    /* 賦權式評鑑實戰對照雙欄 */
+    .compare-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
+    }
+
+    .compare-card {
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .compare-before {
+      background: #fff8f6;
+      border-color: #f3d6ce;
+    }
+
+    .compare-after {
+      background: #f2f8f7;
+      border-color: #c5e0dc;
+    }
+
+    .compare-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .compare-before .compare-label {
+      background: #fde8e2;
+      color: #b84a27;
+    }
+
+    .compare-after .compare-label {
+      background: #d8edea;
+      color: var(--primary-dark);
+    }
+
+    .compare-card ul {
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .compare-card li {
+      margin-bottom: 8px;
+    }
+
+    .tip-switcher {
+      margin-top: 16px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-    }
-
-    .before-col {
-      background: var(--accent-light);
       border-radius: 12px;
-      padding: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .after-col {
+    .tip-text {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .tip-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini {
       background: var(--primary-light);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .before-col h3 {
-      margin: 0 0 10px;
-      color: #9e4718;
-      font-size: 18px;
-    }
-
-    .after-col h3 {
-      margin: 0 0 10px;
       color: var(--primary);
-      font-size: 18px;
-    }
-
-    /* 交流主題 */
-    .topic-num {
-      font-size: 13px;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 6px;
+      cursor: pointer;
     }
 
-    .target-tag {
-      font-size: 13px;
-      color: var(--text-sub);
-      background: var(--bg-soft);
-      padding: 8px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
+    .btn-mini:hover {
+      background: #d3e7e4;
     }
 
-    footer {
-      margin-top: 32px;
-      background: #efede8;
-      border-top: 1px solid var(--border);
-      padding: 30px 0 38px;
-      font-size: 14px;
-      color: var(--text-sub);
+    /* AI 課程檢核提示詞區 */
+    .prompt-box {
+      background: #222b29;
+      color: #eef4f2;
+      border-radius: var(--radius);
+      padding: 22px;
+      font-size: 0.92rem;
+      line-height: 1.65;
     }
 
-    .cc-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      color: var(--text-main);
-    }
-
-    .footer-meta {
+    .prompt-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .toast {
+    .prompt-header span {
+      font-weight: 700;
+      color: #8ee0d4;
+    }
+
+    #promptContent {
+      white-space: pre-line;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    /* Toast 提示 */
+    #toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
       background: var(--primary-dark);
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
       font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 100;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 999;
     }
 
-    .toast.show {
+    #toast.show {
       opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 820px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero h1 {
-        font-size: 26px;
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn-nav-cta) {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <!-- 1. 頂部導覽列 -->
-  <header class="topbar">
+
+  <header>
     <div class="container nav-inner">
-      <a href="#top" class="brand">🌱 陳靜姿校長｜教育實踐與課程研究空間</a>
-      <nav class="nav-links" aria-label="主導覽">
-        <a href="#roles">痛點分流</a>
-        <a href="#tools">即戰力工具</a>
-        <a href="#systems">三大公益系統</a>
-        <a href="#case-compare">實戰對照</a>
-        <a href="#topics">交流主題</a>
-        <a href="#contact">聯絡與授權</a>
-        <a href="#tools" class="btn btn-primary" style="padding: 8px 14px;">一鍵帶進教室</a>
+      <a href="#top" class="brand">
+        陳靜姿校長｜教育實踐空間
+        <span class="brand-badge">CC BY-NC-SA 4.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#platforms">主題專區</a>
+        <a href="#teaching-packs">原著精華卡</a>
+        <a href="#empowerment">評鑑痛點對照</a>
+        <a href="#ai-prompt">AI 共備提示詞</a>
+        <a href="#teaching-packs" class="btn-nav-cta">一鍵帶進教室</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- 2. Hero 主視覺區 -->
+  <main id="top" class="container">
+    <!-- Hero 區 -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-main">
+      <span class="hero-tag">評課程、不評老師，讓證據說話 × 108 課綱跨領域實踐</span>
+      <h1>讓好課程被看見，讓教學現場有溫度也有方法</h1>
+      <p>
+        本網站彙整陳靜姿校長在《校訂課程評鑑實戰網》、《金錢的秘密基地》理財素養網與《國小數學教材教法》的完整課程工具與教學框架。全站免登入、支援非商業教育分享與改作。
+      </p>
+      <div class="hero-actions">
+        <a href="#teaching-packs" class="btn-primary">📦 一鍵複製原著精華卡</a>
+        <a href="#platforms" class="btn-secondary">進入三大主題平台 ↓</a>
+      </div>
+    </section>
+
+    <!-- 四大主題專區 -->
+    <section id="platforms">
+      <div class="section-header">
+        <div class="section-kicker">Core Platforms</div>
+        <h2>三大主題實踐平台與 AI 共備助手</h2>
+        <p>點擊下方卡片即可直接進入各專題網站，查看完整學習單、教師手冊與互動闖關。</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
           <div>
-            <span class="hero-tag">公立國小校長｜素養課程・賦權式評鑑・理財與 SEL 實戰</span>
-            <h1>讓每份學習證據被看見，把好課程帶進真實教室</h1>
-            <p class="lead">
-              深耕素養導向課程設計、賦權式課程評鑑與 SEL 社會情緒學習。不寫空洞報告、不評老師個人，陪伴親師生共創有溫度的教育現場。
-            </p>
-            <ul class="promise-list">
-              <li>✓ 全站免費、免登入</li>
-              <li>✓ CC BY-NC-SA 4.0 公益授權</li>
-              <li>✓ 評課程、不評老師</li>
-            </ul>
-            <div class="quote-box">
-              「好的課程，讓孩子在真實生活裡看見選擇的力量；好的評鑑，不為考核老師，而是讓每一個學習證據都能被看見、被優化。」—— 陳靜姿校長
-            </div>
+            <span class="card-badge">AI × SEL 校訂課程</span>
+            <h3>校訂課程評鑑實戰網</h3>
+            <p>「校訂課程評鑑不再只是寫報告——評課程、不評老師，讓證據說話。」內含課程評鑑五步走、用尺改課程與六大領域案例。</p>
           </div>
-          <div class="hero-actions">
-            <a href="#systems" class="btn btn-primary">探索三大公益教學系統 ↓</a>
-            <a href="#tools" class="btn btn-outline">試用評鑑與備課工具</a>
-          </div>
-        </div>
+          <a href="https://chancey58-spec.github.io/training/guide.html" class="card-link">進入實戰網 →</a>
+        </article>
 
-        <aside class="hero-side">
+        <article class="card">
           <div>
-            <span style="font-size:13px; background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px;">30 秒快速檢核</span>
-            <h2>先看「活動照片」還是「學習證據」？</h2>
-            <p style="font-size:15px; opacity:0.94; margin:0 0 14px;">選擇手邊資料類型，快速查看能支撐哪一類課程討論：</p>
-            <div class="quick-demo-box">
-              <label for="heroEvidence" style="display:block; font-weight:600;">目前手邊資料：</label>
-              <select id="heroEvidence" onchange="updateHeroEvidence()">
-                <option value="photo">活動花絮與課堂照片</option>
-                <option value="worksheet">學習單／作品＋規準檢核</option>
-                <option value="sel">學生回饋＋教師課堂觀察</option>
-              </select>
-              <div class="mini-result" id="heroEvidenceResult" style="color:#fff; margin-top:10px;">
-                👉 照片能見證參與歷程，建議搭配學生學習單或作品說明，更能呈現學會了什麼。
+            <span class="card-badge">國小・國中・家長版</span>
+            <h3>《金錢的秘密基地》理財網</h3>
+            <p>跟著動物守護者走過 10 站故事闖關，結合需要與想要、防詐、通膨與 SEL 自我管理，附教師手冊與學習單包。</p>
+          </div>
+          <a href="https://chancey58-spec.github.io/money-garden/" class="card-link">進入理財網 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">十二年國教修訂版</span>
+            <h3>國小數學教材教法</h3>
+            <p>18 週雙軌課程平台：緊扣四大領域九大主軸，運用 CPA 具體－圖像－符號表徵轉換，破除算則記憶與關鍵字解題迷思。</p>
+          </div>
+          <a href="https://chancey58-spec.github.io/math-pedagogy/" class="card-link">進入數學平台 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">課發會 × 學年共備</span>
+            <h3>AI 課程檢核與共備提示詞</h3>
+            <p>整合三大主題平台精髓的 108 課綱對齊檢核指令，貼上教案即可協助檢視學習證據、規準與提問設計。</p>
+          </div>
+          <a href="#ai-prompt" class="card-link">複製提示詞 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 原著精華一鍵複製卡區塊（100% 忠於子網頁原話） -->
+    <section id="teaching-packs">
+      <div class="toolkit-box">
+        <div class="section-header" style="margin-bottom: 8px;">
+          <div class="section-kicker">Author's Original Frameworks</div>
+          <h2>📦 原著精華一鍵複製卡（100% 忠於子網頁原文）</h2>
+          <p>直接擷取自陳靜姿校長三大主題網站的核心原話與操作步驟，點擊「一鍵複製原著精華」即可貼入課發會紀錄或教案中使用（複製時自動保留出處標示）。</p>
+        </div>
+
+        <div class="toolkit-grid">
+          <!-- 精華卡 1：出自 training/guide.html -->
+          <div class="pack-item">
+            <div>
+              <div class="pack-top">
+                <span class="pack-tag">校訂課程評鑑・方法論</span>
+                <span class="pack-source-badge">出處：校訂課程評鑑實戰網</span>
               </div>
+              <h3>① 三個步驟，讓評鑑回到課程本身</h3>
+            </div>
+            <div class="pack-preview" id="pack-1">【校訂課程評鑑不再只是寫報告——評課程、不評老師，讓證據說話】
+評鑑的對象是課程設計是否有效，不是老師的表現好壞。證據來自學生的學習，改進落在下一輪課程。
+
+① 用尺改課程（Rubrics 規準校準）：學年老師拿同一份學生作品，各自用規準評分再對照差異。把「好」說清楚，規準就成了全校共通的尺，也成了改課程的依據。
+② 課程評鑑五步走（讓學習證據說話）：從對準目標、設計任務、蒐集證據、AI 協助覆核到回饋修正，五個步驟各有學習單，課發會照著做就能產出有證據的評鑑結果。
+③ SEL 融入成效檢核（Social-Emotional Learning）：自我覺察、自我管理、社會覺察、人際技巧、負責任的決定。把 SEL 寫進規準向度，課程成效不只看知識技能，也看見孩子的成長。
+
+— 出處：陳靜姿校長《校訂課程評鑑實戰網》https://chancey58-spec.github.io/training/guide.html</div>
+            <div class="pack-actions">
+              <button type="button" class="btn-copy-pack" onclick="copyPack('pack-1', '已複製《校訂課程評鑑實戰網》三步驟精華！')">📋 一鍵複製原著精華</button>
+              <a href="https://chancey58-spec.github.io/training/guide.html" class="btn-source-link">看全文 →</a>
             </div>
           </div>
-          <a href="#topics" class="btn btn-outline" style="width:100%;">查看歡迎交流主題 ↓</a>
-        </aside>
-      </div>
-    </section>
 
-    <!-- 3. 角色與現場痛點分流區（全部直達對應外部子網站） -->
-    <section class="block" id="roles">
-      <div class="container">
-        <div class="section-header">
-          <h2>依你的角色與現場問題快速切入</h2>
-          <p>無論是課發會修訂課程、備課找任務、練習數學試教或親子對話，點擊按鈕直達對應平台。</p>
-        </div>
-        <div class="grid-4">
-          <article class="card">
+          <!-- 精華卡 2：出自 training/guide.html 六大領域痛點反問 -->
+          <div class="pack-item">
             <div>
-              <span class="role-pill">課發會與行政夥伴</span>
-              <h3>讓評鑑變成課程優化引擎</h3>
-              <p>秉持「評課程、不評老師」，用五步走與用尺改課程帶動課發會共創與修訂。</p>
-            </div>
-            <a href="https://chancey58-spec.github.io/training/guide.html" target="_blank" rel="noopener" class="btn btn-outline">前往評鑑實戰網 →</a>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="role-pill">現場教師</span>
-              <h3>快速帶入理財與 SEL 任務</h3>
-              <p>運用生活情境闖關、三格儲蓄罐、防詐騙與情緒管理關卡融入校訂課程。</p>
-            </div>
-            <a href="https://chancey58-spec.github.io/money-garden" target="_blank" rel="noopener" class="btn btn-outline">前往理財與 SEL 網 →</a>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="role-pill">師資培育生</span>
-              <h3>從學生迷思出發練試教</h3>
-              <p>依 18 週課程地圖與分數互動單元，練習判讀迷思、設計追問與微型試教。</p>
-            </div>
-            <a href="https://chancey58-spec.github.io/math-pedagogy" target="_blank" rel="noopener" class="btn btn-outline">前往數學教法平台 →</a>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="role-pill">家長</span>
-              <h3>陪孩子聊金錢選擇與情緒</h3>
-              <p>使用家長版理財與 SEL 關卡及親子零用錢約定書，在生活日常建立好習慣。</p>
-            </div>
-            <a href="https://chancey58-spec.github.io/money-garden" target="_blank" rel="noopener" class="btn btn-outline">開啟理財闖關網 →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 即戰力小工具與 AI 提示詞區 -->
-    <section class="block" id="tools">
-      <div class="container">
-        <div class="section-header">
-          <h2>即戰力共備工具與 AI 提示詞</h2>
-          <p>免登入即可操作或複製，協助課發會與教師社群聚焦證據與課程微調。</p>
-        </div>
-        <div class="grid-3">
-          <!-- 工具 1 -->
-          <article class="card">
-            <div>
-              <h3>證據夠不夠快篩焦點</h3>
-              <p>依評鑑焦點快速確認手邊應搭配哪些學習證據，避免只靠照片寫報告。</p>
-              <div class="mini-sandbox">
-                <label for="focusSelect">想確認的焦點：</label>
-                <select id="focusSelect" onchange="updateFocusTip()">
-                  <option value="learning">1. 學生是否真的學會？</option>
-                  <option value="sel">2. SEL 情緒與合作是否有感？</option>
-                  <option value="design">3. 活動與時間安排是否順暢？</option>
-                </select>
-                <div class="mini-result" id="focusTipText">建議搭配「學習單／實作作品」＋「規準檢核表」。</div>
+              <div class="pack-top">
+                <span class="pack-tag">課發會共備・六大領域提問</span>
+                <span class="pack-source-badge">出處：校訂課程評鑑實戰網</span>
               </div>
+              <h3>② 六大領域評鑑痛點反問清單</h3>
             </div>
-            <a href="#case-compare" class="btn btn-outline">查看證據對照範例 ↓</a>
-          </article>
+            <div class="pack-preview" id="pack-2">【從一個教學痛點開始：六大領域課程評鑑靈魂提問】
+• 🏘️ 在地課程（家鄉小導覽員）：「學生背得出十個地名，就代表他會介紹家鄉嗎？」——從背誦地名到真實導覽的能力評量
+• 📚 閱讀教育（閱讀護照共讀）：「讀了五十本書，孩子的思考有變深嗎？」——從閱讀數量到深層思考的質性證據
+• 🌏 國際教育（世界好朋友視訊交流）：「視訊時學生只會說 Hello，算不算跨文化溝通？」——跨文化溝通與任務表現規準
+• 🌾 食農教育（校園小稻田）：「插秧、收割都很熱鬧，學生學會解決問題了嗎？」——從體驗活動到問題解決的歷程評鑑
+• 🔧 創客教育（小小創客自動澆水器）：「作品會動就好？除錯的過程誰看見了？」——實作歷程與除錯能力的規準設計
+• 🎨 生活美學（校園美感角落改造）：「角落布置得很漂亮，是老師的美感還是學生的？」——從環境布置到美感判斷力的學習證據
 
-          <!-- 工具 2 -->
-          <article class="card">
-            <div>
-              <h3>「評老師 vs. 評課程」句型轉換</h3>
-              <p>把容易責怪學生或自我苛責的檢討語句，轉為可檢核的課程設計提問。</p>
-              <div class="mini-sandbox">
-                <label for="stmtSelect">常見檢討語句：</label>
-                <select id="stmtSelect" onchange="updateStmtTip()">
-                  <option value="group">「分組討論時都不專心」</option>
-                  <option value="time">「這堂課時間又不夠了」</option>
-                  <option value="work">「作品跟預期差很多」</option>
-                </select>
-                <div class="mini-result" id="stmtTipText">→ 改問：「分組起點與角色分工是否讓不同程度學生都能切入？」</div>
-              </div>
+— 出處：陳靜姿校長《校訂課程評鑑實戰網》https://chancey58-spec.github.io/training/guide.html</div>
+            <div class="pack-actions">
+              <button type="button" class="btn-copy-pack" onclick="copyPack('pack-2', '已複製「六大領域評鑑痛點反問清單」！')">📋 一鍵複製原著精華</button>
+              <a href="https://chancey58-spec.github.io/training/guide.html" class="btn-source-link">看案例 →</a>
             </div>
-            <button type="button" class="btn btn-outline" onclick="copyStmtTip()">複製這句轉化提問</button>
-          </article>
-
-          <!-- 工具 3 -->
-          <article class="card">
-            <div>
-              <h3>課程邏輯勾稽 AI 提示詞</h3>
-              <p>一鍵複製提示詞，請 AI 嚴格依據貼上的課程文本檢核目標、活動與評量對齊。</p>
-              <div class="mini-sandbox">
-                <div style="font-size:13px; color:var(--text-sub);">
-                  內建守則：不虛構文本未提及內容，保留教師對微調建議的最終決定權。
-                </div>
-              </div>
-            </div>
-            <button type="button" class="btn btn-primary" onclick="copyPrompt()">📋 一鍵複製 AI 提示詞</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. 三大公益教學與評鑑系統區 -->
-    <section class="block" id="systems">
-      <div class="container">
-        <div class="section-header">
-          <h2>三大公益教學與評鑑系統（全站免費・CC BY-NC-SA 4.0）</h2>
-          <p>歡迎學校課發會、教師社群、師培生與家長直接採用。</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <div>
-              <span class="sys-path">/money-garden</span>
-              <h3>《金錢的秘密基地》理財與 SEL 學習網</h3>
-              <p>國小、國中、家長三版本與 108 課綱對照，結合 10 站生活情境闖關、三格儲蓄罐、防詐騙與情緒管理。</p>
-              <ul class="bullet-list">
-                <li>內含零用錢約定書與課堂學習單</li>
-                <li>將需要 vs. 想要轉化為情緒覺察練習</li>
-              </ul>
-            </div>
-            <a href="https://chancey58-spec.github.io/money-garden" target="_blank" rel="noopener" class="btn btn-primary">進入理財素養網站 →</a>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="sys-path">/training/guide.html</span>
-              <h3>《校訂課程評鑑實戰網》</h3>
-              <p>秉持「評課程、不評老師」，提供五步走學習單、用尺改課程校準、SEL 成效檢核與六大領域對照。</p>
-              <ul class="bullet-list">
-                <li>附即戰力工作坊與自檢練習工具</li>
-                <li>協助課發會把活動照片轉為學習證據</li>
-              </ul>
-            </div>
-            <a href="https://chancey58-spec.github.io/training/guide.html" target="_blank" rel="noopener" class="btn btn-primary">瀏覽公開實戰案例 →</a>
-          </article>
-
-          <article class="card">
-            <div>
-              <span class="sys-path">/math-pedagogy</span>
-              <h3>《國小數學教材教法》</h3>
-              <p>18 週完整課程地圖搭配「分數第一堂課」互動單元與課堂提問單，培養迷思判讀與追問能力。</p>
-              <ul class="bullet-list">
-                <li>專為師資培育生與初任教師設計</li>
-                <li>聚焦等分概念與學生常見錯誤類型</li>
-              </ul>
-            </div>
-            <a href="https://chancey58-spec.github.io/math-pedagogy" target="_blank" rel="noopener" class="btn btn-primary">進入數學教材教法 →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. 實戰案例對照區 -->
-    <section class="block" id="case-compare">
-      <div class="container">
-        <div class="section-header">
-          <h2>賦權式評鑑實戰：改進前後對照</h2>
-          <p>把「交差式成果報告」轉化為「看得見學生改變的課程微調紀錄」。</p>
-        </div>
-        <div class="compare-box">
-          <div class="before-col">
-            <h3>❌ 傳統做法：只看活動花絮（評人壓力大）</h3>
-            <ul class="bullet-list" style="margin-bottom:0;">
-              <li>期末趕工拼貼 20 張活動照片與滿意度問卷</li>
-              <li>檢討流於「學生不專心」或「老師時間掌控不佳」</li>
-              <li>下學年課程計畫原封不動沿用，問題年年重演</li>
-            </ul>
           </div>
-          <div class="after-col">
-            <h3>✅ 賦權式評鑑：聚焦學習證據（用尺改課程）</h3>
-            <ul class="bullet-list" style="margin-bottom:0;">
-              <li>蒐集前測／後測學習單、實作作品規準與學生自評回饋</li>
-              <li>課發會對齊「核心素養—學習表現—評量規準」找出落差</li>
-              <li>產出下一輪具體教學微調（如增加鷹架提示與分組角色卡）</li>
-            </ul>
+
+          <!-- 精華卡 3：出自 money-garden/ -->
+          <div class="pack-item">
+            <div>
+              <div class="pack-top">
+                <span class="pack-tag">理財素養 × SEL 課堂操作</span>
+                <span class="pack-source-badge">出處：《金錢的秘密基地》理財網</span>
+              </div>
+              <h3>③《金錢的秘密基地》第一次上課節奏卡</h3>
+            </div>
+            <div class="pack-preview" id="pack-3">【《金錢的秘密基地》理財素養闖關遊戲・第一次上課怎麼帶？】
+1. 課前：每台裝置按「老師登入」設定老師密碼與座號名單；網路不穩就先「加入主畫面」（不需要帳號，成績只存在這台裝置，不會上傳）。
+2. 一節課 40 分鐘節奏：
+   引起動機 5 分 → 闖關 20 分（玩完按「換人」）→ 討論 10 分 → 學習單 5 分（國中多 5 分加在闖關）。
+3. 課後：共用裝置每台「匯出這台的成績檔」，到老師的裝置「匯入成績檔並合併」；成績只存在裝置裡，下課前先匯出備份。
+• 家長版親子共學重點：每站「在家可以這樣做」和一個親子任務、孩子想買東西被拒絕時怎麼回應、列印家庭理財約定。
+
+— 出處：陳靜姿校長《金錢的秘密基地》https://chancey58-spec.github.io/money-garden/</div>
+            <div class="pack-actions">
+              <button type="button" class="btn-copy-pack" onclick="copyPack('pack-3', '已複製《金錢的秘密基地》上課節奏卡！')">📋 一鍵複製原著精華</button>
+              <a href="https://chancey58-spec.github.io/money-garden/" class="btn-source-link">去闖關 →</a>
+            </div>
+          </div>
+
+          <!-- 精華卡 4：出自 math-pedagogy/ -->
+          <div class="pack-item">
+            <div>
+              <div class="pack-top">
+                <span class="pack-tag">國小數學・教案與表徵檢核</span>
+                <span class="pack-source-badge">出處：國小數學教材教法平台</span>
+              </div>
+              <h3>④ 國小數學「破除迷思與多元表徵」教學準則</h3>
+            </div>
+            <div class="pack-preview" id="pack-4">【從十二年國教課綱理解走向國小數學課室實踐】
+透過「第 1 小時教材理論分析、第 2 小時教具實作與活動設計」雙軌節奏，破除算則記憶與關鍵字解題迷思：
+• 診斷迷思概念：運用皮亞傑、布魯納、建構主義與范希爾幾何思考層次，辨識學童迷思並設計診斷題。
+• 善用多元表徵：靈活操作定位板、百格板、分數板及 GeoGebra、因材網，促進「具體－圖像－符號（CPA）」轉換。
+• 教學活動與表徵轉換優良指標：情境生活化且緊扣數學本質；善用具體物、圖像與符號表徵轉換，引導學生自行建構概念，無關鍵字解題陷阱。
+• 核心提問與鷹架引導：設計具思考層次的關鍵提問（如「為什麼」、「怎麼知道」），並預設學生可能錯誤回應及差異化補救鷹架。
+
+— 出處：陳靜姿校長《國小數學教材教法｜18 週教學平台》https://chancey58-spec.github.io/math-pedagogy/</div>
+            <div class="pack-actions">
+              <button type="button" class="btn-copy-pack" onclick="copyPack('pack-4', '已複製《國小數學教材教法》教學準則！')">📋 一鍵複製原著精華</button>
+              <a href="https://chancey58-spec.github.io/math-pedagogy/" class="btn-source-link">看規準 →</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. 歡迎交流主題區 -->
-    <section class="block" id="topics">
-      <div class="container">
-        <div class="section-header">
-          <h2>歡迎交流與共備主題</h2>
-          <p>歡迎各縣市學校課發會、教師專業學習社群（PLC）、師培機構與親子團體交流共學。</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <div>
-              <div class="topic-num">交流主題 01｜課程領導與評鑑</div>
-              <h3>賦權式校訂課程評鑑：從交報告到真優化</h3>
-              <p>分享「評課程、不評老師」的實作路徑，帶領課發會運用學習證據檢核表進行課程診斷與微調。</p>
-            </div>
-            <div class="target-tag">適合對象：國小校長、主任、課發會成員、課程督學</div>
-          </article>
+    <!-- 賦權式評鑑實戰：改進前後對照 -->
+    <section id="empowerment">
+      <div class="section-header">
+        <div class="section-kicker">Empowerment Evaluation</div>
+        <h2>校訂課程評鑑實戰：評課程、不評老師</h2>
+        <p>把「好」說清楚，規準就成了全校共通的尺，也成了改課程的依據。</p>
+      </div>
 
-          <article class="card">
-            <div>
-              <div class="topic-num">交流主題 02｜素養課程與 SEL</div>
-              <h3>《金錢的秘密基地》：理財素養與情緒學習實戰</h3>
-              <p>示範如何將儲蓄選擇、延遲享樂、防詐騙與情緒調節融入校訂彈性課程與家庭日常對話。</p>
-            </div>
-            <div class="target-tag">適合對象：國小教師社群、輔導與綜合領域教師、家長會</div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="topic-num">交流主題 03｜數學教學與 AI 協作</div>
-              <h3>從學生迷思出發的數學提問與 AI 備課輔助</h3>
-              <p>結合分數概念診斷與 AI 課程邏輯勾稽提示詞，協助師培生與現場教師精準設計課堂追問。</p>
-            </div>
-            <div class="target-tag">適合對象：師資培育生、初任教師、國小數學領域社群</div>
-          </article>
+      <div class="compare-grid">
+        <div class="compare-card compare-before">
+          <span class="compare-label">常見評鑑痛點（Before）</span>
+          <ul>
+            <li>「學生背得出十個地名，就代表他會介紹家鄉嗎？」——停留在記憶背誦與活動熱鬧。</li>
+            <li>「插秧、收割都很熱鬧，學生學會解決問題了嗎？」——只有體驗照片，缺少學習歷程證據。</li>
+            <li>「角落布置得很漂亮，是老師的美感還是學生的？」——評鑑變成檢核老師個人表現。</li>
+          </ul>
         </div>
+
+        <div class="compare-card compare-after">
+          <span class="compare-label">讓證據說話（After）</span>
+          <ul>
+            <li><strong>用尺改課程：</strong>學年老師拿同一份學生作品，各自用規準評分再對照差異，校準全校共同語言。</li>
+            <li><strong>課程評鑑五步走：</strong>從對準目標、設計任務、蒐集證據、AI 協助覆核到回饋修正，依學習單產出有證據的結果。</li>
+            <li><strong>SEL 融入成效檢核：</strong>把自我覺察、自我管理、社會覺察、人際技巧、負責任的決定寫進規準向度。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-switcher">
+        <div class="tip-text" id="stmtTipText">▸ 原著痛點反問：「讀了五十本書，孩子的思考有變深嗎？」（從閱讀數量到深層思考的質性證據）</div>
+        <div class="tip-btns">
+          <button type="button" class="btn-mini" onclick="nextStmtTip()">換一題領域反問</button>
+          <button type="button" class="btn-mini" onclick="copyStmtTip()">複製這句提問</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 課程檢核提示詞（已整合三大子網頁核心框架） -->
+    <section id="ai-prompt">
+      <div class="section-header">
+        <div class="section-kicker">AI Co-Planning Prompt</div>
+        <h2>跨領域全能版｜AI 課程檢核與共備新指令（一鍵複製）</h2>
+        <p>整合《校訂課程評鑑實戰網》、《金錢的秘密基地》與《國小數學教材教法》精髓，貼到 ChatGPT 或 Gemini 即可協助檢視課程設計。</p>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>✨ 評課程不評老師 × 用尺改課程 × CPA 與 SEL 全能檢核指令</span>
+          <button type="button" class="btn-mini" onclick="copyPrompt()">一鍵複製完整新指令</button>
+        </div>
+        <div id="promptContent">請扮演一位熟悉 108 課綱與陳靜姿校長《校訂課程評鑑實戰網》（評課程、不評老師，讓證據說話）、《金錢的秘密基地》（理財與 SEL 素養）及《國小數學教材教法》（破除算則記憶與關鍵字解題迷思）的國小課程顧問。
+
+請嚴格依據我下方貼上的【課程計畫／教案／學習單文本】進行溫和且精準的檢核，不要虛構文本未提及的內容：
+
+1.【課程本質與目標對齊度（評課程、不評老師）】：
+   • 檢視本課程是否停留在「背誦記憶或活動熱鬧」（例如只背地名、只有插秧或布置的熱鬧照片），還是真正對準核心素養與學生的真實能力表現？
+   • 若為數學相關單元，請額外檢核是否具備「具體－圖像－符號（CPA）」表徵轉換，且無「關鍵字解題陷阱」或直接灌輸口訣。
+
+2.【用尺改課程：三等第評量規準（Rubrics）與學習證據】：
+   • 這堂課能蒐集到哪些具體的「學生學習證據」與歷程紀錄？
+   • 請幫我設計一份簡明的三等第評量規準（優良 85–100 分／尚可 70–84 分／待改進 69 分以下），把「好」說清楚，作為全學年共通的尺。
+
+3.【SEL 融入成效與下一輪課程微調提問】：
+   • 如何將 SEL 五大核心（自我覺察、自我管理、社會覺察、人際技巧、負責任的決定）自然寫進評量向度，看見孩子的成長？
+   • 請提供 2 個聚焦「優化下一輪課程設計」與「思考層次追問（如：為什麼、怎麼知道）」的課發會共備討論提問。
+
+【請在此貼上您的課程文本】：</div>
       </div>
     </section>
   </main>
 
-  <!-- 8. 頁尾與公益授權宣告 -->
-  <footer id="contact">
+  <footer>
     <div class="container">
-      <div class="cc-box">
-        <strong>📜 公益開放授權與非商業聲明（CC BY-NC-SA 4.0）</strong>
-        <p style="margin: 6px 0 0; font-size: 14px; color: var(--text-sub);">
-          本站（<code>chancey58-spec.github.io</code>）所有原創課程架構、互動工具與教學資源均採「創用 CC 姓名標示—非商業性—相同方式分享 4.0 國際授權條款」釋出。歡迎各級學校、教師與家長於非營利教育用途免費使用、改作與分享，引用時請標註出處「陳靜姿校長｜教育實踐與課程研究空間」。
-        </p>
-      </div>
-      <div class="footer-meta">
-        <div>
-          <strong>陳靜姿校長｜教育實踐與課程研究空間</strong><br />
-          <span>深耕素養課程設計・賦權式評鑑・理財與 SEL 教育實踐</span>
-        </div>
-        <div>
-          <span>官方網域：https://chancey58-spec.github.io/</span>
-        </div>
-      </div>
+      <p><strong>設計者：陳靜姿校長製作</strong> ｜ 授權：CC BY-NC-SA 4.0（姓名標示－非商業性－相同方式分享，歡迎非商業改作）</p>
+      <p>歡迎指教與研習交流：<a href="mailto:chancey5818@gmail.com" style="color: var(--primary); font-weight: 700;">chancey5818@gmail.com</a></p>
     </div>
   </footer>
 
-  <div class="toast" id="toast">已複製到剪貼簿！</div>
+  <div id="toast">已複製到剪貼簿！</div>
 
   <script>
     function showToast(msg) {
@@ -787,59 +832,37 @@
       }, 2400);
     }
 
-    function updateHeroEvidence() {
-      const val = document.getElementById("heroEvidence").value;
-      const result = document.getElementById("heroEvidenceResult");
-      if (val === "photo") {
-        result.textContent = "👉 照片能見證參與歷程，建議搭配學生學習單或作品說明，更能呈現學會了什麼。";
-      } else if (val === "worksheet") {
-        result.textContent = "👉 這是核心學習證據！可直接對應評量規準，檢視學生是否達成素養學習表現。";
-      } else {
-        result.textContent = "👉 非常適合用來檢核 SEL 社會情緒與合作氛圍，建議與學習作品交叉對照。";
-      }
+    function copyPack(elementId, successMsg) {
+      const text = document.getElementById(elementId).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(successMsg);
+      });
     }
 
-    function updateFocusTip() {
-      const val = document.getElementById("focusSelect").value;
-      const el = document.getElementById("focusTipText");
-      if (val === "learning") {
-        el.textContent = "建議搭配「學習單／實作作品」＋「規準檢核表」。";
-      } else if (val === "sel") {
-        el.textContent = "建議搭配「學生自評／情緒溫度計回饋」＋「教師課堂互動觀察紀錄」。";
-      } else {
-        el.textContent = "建議搭配「課堂時間分配紀錄」＋「任務指令鷹架檢核」。";
-      }
-    }
+    let tipIndex = 0;
+    const tips = [
+      "▸ 原著痛點反問：「讀了五十本書，孩子的思考有變深嗎？」（從閱讀數量到深層思考的質性證據）",
+      "▸ 原著痛點反問：「視訊時學生只會說 Hello，算不算跨文化溝通？」（跨文化溝通與任務表現規準）",
+      "▸ 原著痛點反問：「作品會動就好？除錯的過程誰看見了？」（實作歷程與除錯能力的規準設計）",
+      "▸ 原著痛點反問：「學生背得出十個地名，就代表他會介紹家鄉嗎？」（從背誦地名到真實導覽的能力評量）"
+    ];
 
-    function updateStmtTip() {
-      const val = document.getElementById("stmtSelect").value;
-      const el = document.getElementById("stmtTipText");
-      if (val === "group") {
-        el.textContent = "→ 改問：「分組起點與角色分工是否讓不同程度學生都能切入？」";
-      } else if (val === "time") {
-        el.textContent = "→ 改問：「哪一個活動環節的指令不夠聚焦，導致耗時過長？」";
-      } else {
-        el.textContent = "→ 改問：「任務說明與評量規準（Rubric）是否在實作前就讓學生看懂？」";
-      }
+    function nextStmtTip() {
+      tipIndex = (tipIndex + 1) % tips.length;
+      document.getElementById("stmtTipText").textContent = tips[tipIndex];
     }
 
     function copyStmtTip() {
-      const text = document.getElementById("stmtTipText").textContent.replace("→ 改問：", "").trim();
+      const text = document.getElementById("stmtTipText").textContent.replace("▸ 原著痛點反問：", "").trim();
       navigator.clipboard.writeText(text).then(() => {
-        showToast("已複製轉化提問！");
+        showToast("已複製《校訂課程評鑑實戰網》原著提問！");
       });
     }
 
     function copyPrompt() {
-      const promptText = `請扮演一位熟悉 108 課綱與「賦權式課程評鑑（評課程、不評老師）」的國小課程顧問。
-請嚴格依據我下方貼上的【課程計畫／學習單文本】進行邏輯勾稽檢核，不要虛構文本未提及的內容：
-1. 【目標與評量對齊度】：核心素養、學習目標與評量任務是否一致？若有落差請指出具體段落。
-2. 【學習證據建議】：這堂課能蒐集到哪些具體的學生學習證據（而不只是活動照片）？
-3. 【課程微調提問】：請提供 2 個聚焦「優化課程設計」的課發會討論提問（避免責怪學生或評價老師個人）。
-
-【請在此貼上您的課程文本】：`;
+      const promptText = document.getElementById("promptContent").textContent.trim();
       navigator.clipboard.writeText(promptText).then(() => {
-        showToast("已複製課程邏輯勾稽 AI 提示詞！");
+        showToast("已複製跨領域全能版 AI 檢核新指令！");
       });
     }
   </script>
