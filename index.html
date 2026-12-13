@@ -664,6 +664,9 @@
         height: 42px;
       }
     }
+    /* 【暫時下線】數學教材教法課程網站下線期間，隱藏指向它的卡片。
+       重新上線後：刪掉這段規則，或刪掉 HTML 裡的 data-offline-math-pedagogy 屬性即可恢復。 */
+    [data-offline-math-pedagogy] { display: none !important; }
   </style>
 </head>
 <body>
@@ -733,7 +736,8 @@
           <a href="https://chancey58-spec.github.io/money-garden/" class="card-link">進入理財網 →</a>
         </article>
 
-        <article class="card">
+        <!-- 【暫時下線】課程網站重新上線後，刪掉 data-offline-math-pedagogy 即可恢復 -->
+        <article class="card" data-offline-math-pedagogy>
           <div>
             <span class="card-badge">十二年國教修訂版</span>
             <h3>國小數學教材教法</h3>
@@ -834,7 +838,8 @@
           </div>
 
           <!-- 精華卡 4：出自 math-pedagogy/ -->
-          <div class="pack-item">
+          <!-- 【暫時下線】課程網站重新上線後，刪掉 data-offline-math-pedagogy 即可恢復 -->
+          <div class="pack-item" data-offline-math-pedagogy>
             <div>
               <div class="pack-top">
                 <span class="pack-tag">國小數學・教案與表徵檢核</span>
