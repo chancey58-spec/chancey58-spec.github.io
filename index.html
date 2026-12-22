@@ -281,6 +281,18 @@
     }
 
     /* 四大主題平台卡片 */
+    .more-title {
+      margin: 32px 0 16px;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 18px;
+    }
+
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -749,6 +761,27 @@
             <p>整合三大主題平台精髓的 108 課綱對齊檢核指令，貼上教案即可協助檢視學習證據、規準與提問設計。</p>
           </div>
           <a href="#ai-prompt" class="card-link">複製提示詞 →</a>
+        </article>
+      </div>
+
+      <h3 class="more-title">延伸專區：影音與教師研習</h3>
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <span class="card-badge">🎧 數學教育影音</span>
+            <h3>《數之聲》一場穿越時空的課堂</h3>
+            <p>用聽的方式走進數學教育：數學素養、具體與抽象、皮亞傑與保留概念、計數系統、長度與單位。每集短短幾分鐘，適合課前暖身或課後複習。</p>
+          </div>
+          <a href="https://chancey58-spec.github.io/math-pedagogy/voices/" class="card-link">收聽數之聲 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">🔑 教師研習・需通關密碼</span>
+            <h3>數學 SEL 研習</h3>
+            <p>當學生說「我不會」，先看懂他卡在壓力、步驟、理解還是動機，再練習老師的四種支持：情緒調節、結構引導、界線支持、穩定在場。通關密碼於研習現場公布。</p>
+          </div>
+          <a href="https://chancey58-spec.github.io/math-sel/" class="card-link">進入數學 SEL →</a>
         </article>
       </div>
     </section>
