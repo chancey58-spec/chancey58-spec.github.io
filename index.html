@@ -293,6 +293,11 @@
       gap: 18px;
     }
 
+    /* 四張卡片排成兩排兩張，避免最後一張落單 */
+    .grid-pairs {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    }
+
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -782,7 +787,7 @@
       </div>
 
       <h3 class="more-title">延伸專區：影音與教師研習</h3>
-      <div class="grid-2">
+      <div class="grid-2 grid-pairs">
         <article class="card">
           <div>
             <span class="card-badge">🎧 數學教育影音</span>
@@ -790,6 +795,15 @@
             <p>用聽的方式走進數學教育：數學素養、具體與抽象、皮亞傑與保留概念、計數系統、長度與單位。每集短短幾分鐘，適合課前暖身或課後複習。</p>
           </div>
           <a href="https://chancey58-spec.github.io/math-pedagogy/voices/" class="card-link">收聽數之聲 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">🔍 數學迷思短片</span>
+            <h3>《數之謎》孩子為什麼這樣想？</h3>
+            <p>孩子答錯了，先別急著教。每集約兩分鐘，從一個常見的數學迷思出發，找線索、動手試，解開孩子的想法。適合師培生與初任教師備課參考。</p>
+          </div>
+          <a href="https://chancey58-spec.github.io/math-pedagogy/mysteries/" class="card-link">看數之謎 →</a>
         </article>
 
         <article class="card">
