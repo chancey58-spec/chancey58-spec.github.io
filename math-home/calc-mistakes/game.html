@@ -92,6 +92,7 @@ small,.s{font-size:15px;color:var(--sub)}
 #hud{display:flex;flex-wrap:wrap}#hud .bar{flex-wrap:nowrap}.meter{flex:0 0 250px}
 .rv{background:#46536e;color:#fff;border-radius:10px;padding:3px 12px;font-size:15px;font-weight:700;justify-self:start}
 .pg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;align-items:center;border-top:1px solid var(--line);padding-top:6px}.pg button,.pg em{min-width:104px;text-align:center;font-style:normal}
+#hud .b2{flex-wrap:wrap}.hm{position:absolute;left:12px;top:12px;color:var(--ink);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.hm:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 @media(max-width:560px){#hud .bar:first-child{width:100%}#hud .meter{flex:1 1 90px}}
 </style></head><body>
 <canvas id="map" aria-label="家裡的地圖，用方向鍵移動，空白鍵調查"></canvas>
@@ -102,14 +103,14 @@ small,.s{font-size:15px;color:var(--sub)}
   <button class="chip" id="bag">線索</button>
   <button class="chip" id="snd" aria-pressed="true">音效 開</button>
  </div>
- <div class="bar"><button class="chip" id="prog">進度與重玩</button><button class="chip" id="rst">↺ 從頭開始</button></div>
+ <div class="bar b2"><button class="chip" id="home">← 回《數學心事》</button><button class="chip" id="prog">進度與重玩</button><button class="chip" id="rst">↺ 從頭開始</button></div>
 </div>
 <div id="next" hidden><p id="ntext" role="status"></p><button id="goal" class="go"></button></div>
 <div id="tip" hidden></div>
 <div id="ov" hidden><div id="card" role="dialog" aria-modal="true" aria-live="polite"><div id="pic"></div><div id="txt"></div></div></div>
 <div id="rv" class="ovl" hidden><div class="cd" role="dialog" aria-modal="true" aria-label="回看前面的對話"><div class="rp"></div><div class="rt"></div></div></div>
 <div id="ask" class="ovl" hidden><div class="cd" role="alertdialog" aria-modal="true" style="max-width:460px"><div class="rt"></div></div></div>
-<div id="title"><div class="art" id="tart"></div><div class="in">
+<div id="title"><div class="art" id="tart"></div><a class="chip hm" href="https://chancey58-spec.github.io/math-home/">← 回《數學心事》</a><div class="in">
  <p class="ser">數學心事｜國小數學 × SEL</p>
  <h1>計算題一直錯，<br>孩子說「我很笨」怎麼辦？</h1>
  <p>星期六晚上，小樂開了一家小店，請你當客人。你是媽媽，在家裡找線索，先接住小樂的情緒，再陪他把算錯的 Bug 一隻一隻抓出來。</p>
@@ -224,6 +225,10 @@ function ask(h,p,yes,no,f){const v=$('ask'),t=v.querySelector('.rt'),bk=document
  const end=()=>{v.hidden=true;if(bk&&bk.isConnected)bk.focus({preventScroll:true})};v.end=end;t.querySelector('[data-a=y]').onclick=()=>{end();f()};t.querySelector('[data-a=n]').onclick=end;t.querySelector('[data-a=n]').focus()}
 function leave(){if(!closer)return;const pg=$('txt').querySelector('.pg'),out=()=>{closer&&closer();if(!pg)toast(rp?'已回到地圖，原本的進度和星星都在':'這一站還沒完成，下次從這一站的開頭再玩')};
  if(pn<2)return out();ask('先回地圖嗎？',rp?'這次重玩會停在這裡，原本的進度和星星都不會變。':'這一站還沒完成，下次會從這一站的開頭再玩。已經完成的站和星星都會保留。','回地圖','繼續這一站',out)}
+/* 回專區：進度已存在這台裝置，離開前先說清楚 */
+const played=o=>o&&o.stage>=1&&((o.clues||[]).length||(o.stars||{})[1]);
+function goHome(){save();const a=document.createElement('a');a.href=document.querySelector('.hm').href;if(window.top!==window)a.target='_blank';a.click()}
+function askHome(){ask('要回《數學心事》嗎？',played(S)?'進度會留在這台裝置，下次打開遊戲，按「從上次繼續」就能接著玩。':'現在還沒有完成的站，下次會從故事的開頭玩。','回《數學心事》','繼續玩',goHome)}
 function restart(){ask('要從頭開始嗎？','目前的進度、線索和星星都會清除，回到故事的開頭。','清除，從頭開始','繼續玩',()=>{if(busy&&closer)closer();setTimeout(()=>{begin();save();intro()},60)})}
 const WHO={b:['小樂','boy'],m:['媽媽（你）',''],n:['旁白','n']};
 function say(sc,w,t,v,cap,btn='繼續'){return wait(res=>{open(sc,`<span class="who ${WHO[w][1]}">${WHO[w][0]}</span><p class="line">${t}</p><div class="row"><button class="go">${btn}</button></div>`,cap);speak(v);$('txt').querySelector('.go').onclick=res})}
@@ -379,11 +384,11 @@ const fin=()=>station(async()=>{if(S.stage===7){const sc={boy:'calm',mom:'calm',
  await wait(res=>{const sum=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
   open({boy:'happy',mom:'happy',paper:'sheet',bug:2,up:1},`<h2>我們家的偵錯卡</h2><p class="stars">${sum()} / ${MAX} 顆星，抓到 2 隻 Bug</p><p>五項 SEL 能力都練到了。小樂也練了自我管理，自己選方法讓心情好一點。</p><div class="tab">${NAMES.map((n,i)=>`<div><span>${n}<span class="ab">${SEL[i][0]}</span></span><span class="stars">${'★'.repeat(S.stars[i+1]||0)}${'☆'.repeat(3-(S.stars[i+1]||0))}</span></div>`).join('')}</div>
   <h2>下次孩子卡住時，我想先說這一句</h2><div class="opts">${VOW.map((v,i)=>`<button data-i="${i}">${v}</button>`).join('')}</div><div class="row"><button id="cp">複製我的偵錯卡</button><span id="cs" class="s" role="status"></span></div>
-  <div class="fb ok"><b>兩週後回來看</b>孩子卡住時，說的是「我很笨」，還是「我卡在這一步」？</div><p><b>你家的小老闆，今天抓到第幾隻 Bug？</b></p><p class="s">數學心事｜計算題一直錯</p><div class="row"><button id="ag">從頭開始</button><button class="go">留在家裡逛逛</button></div>`,'',false);
+  <div class="fb ok"><b>兩週後回來看</b>孩子卡住時，說的是「我很笨」，還是「我卡在這一步」？</div><p><b>你家的小老闆，今天抓到第幾隻 Bug？</b></p><p class="s">數學心事｜計算題一直錯</p><div class="row"><button id="hm">← 回《數學心事》</button><button id="ag">從頭開始</button><button class="go">留在家裡逛逛</button></div>`,'',false);
   const mark=()=>$('txt').querySelectorAll('.opts button').forEach(b=>b.className=VOW[b.dataset.i]===S.vow?'yes':'');mark();
   $('txt').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{S.vow=VOW[b.dataset.i];good();mark();save()});
   $('cp').onclick=async()=>{const t=`我的偵錯卡｜計算題一直錯\n${sum()} / ${MAX} 顆星，抓到 2 隻 Bug（漏十蟲、倒著減蟲）\n練到的 SEL 能力：自我覺察、自我管理、社會覺察、人際技巧、負責任的決定\n偵錯三步：1. 哪步對 2. 哪步開始錯 3. 為什麼錯\n下次我想先說：${S.vow||VOW[0]}\n兩週後回來看：他說的是「我很笨」，還是「我卡在這一步」？\n情緒先被接住，學習才接得進去。`;try{await navigator.clipboard.writeText(t);$('cs').textContent='已複製'}catch(e){$('cs').textContent='這個瀏覽器不能複製，請改用截圖'}};
-  $('ag').onclick=restart;$('txt').querySelector('.go').onclick=()=>{S.stage=8;res()}})});
+  $('hm').onclick=goHome;$('ag').onclick=restart;$('txt').querySelector('.go').onclick=()=>{S.stage=8;res()}})});
 const bagv=()=>station(()=>wait(res=>{open(S.bugs?{boy:'calm',mom:'calm',paper:'sheet',bug:S.bugs}:{boy:'cry',paper:'ball'},`<h2>線索袋</h2>${S.clues.length?S.clues.map(k=>`<p><b>${CLUE[k][0]}</b>：${CLUE[k][1]}</p>`).join(''):'<p>還沒有線索。走近家裡發亮的東西看看。</p>'}${S.stage>4?'<p><b>偵錯三步</b>：1. 哪步對　2. 哪步開始錯　3. 為什麼錯</p>':''}<div class="row"><button class="go">回到遊戲</button></div>`,'',false);$('txt').querySelector('.go').onclick=res;}));
 
 /* 進度與重玩：重玩只會補星星，不會動到目前的進度 */
@@ -531,12 +536,12 @@ addEventListener('keyup',e=>keys.delete(K[e.key]));addEventListener('blur',()=>k
 const visit=q=>{target=q;go(q.x,q.y)};
 cv.onpointerdown=e=>{if(!playing||busy)return;if(document.activeElement)document.activeElement.blur();ac();const x=e.clientX/Z+cam[0],y=e.clientY/Z+cam[1];const q=live().find(q=>Math.hypot(q.mx-x,q.my-y)<62||Math.hypot(q.x-x,q.y-y)<42);if(q)visit(q);else{target=null;go(x,y)}};
 $('goal').onclick=()=>{if(busy)return;$('goal').blur();if(cur2)return cur2.f();const q=nextQ();if(q)visit(q)};
-$('bag').onclick=()=>bagv();$('prog').onclick=()=>{$('prog').blur();progv()};$('rst').onclick=()=>{$('rst').blur();if(!busy)restart()};
+$('bag').onclick=()=>bagv();$('prog').onclick=()=>{$('prog').blur();progv()};$('home').onclick=()=>{$('home').blur();if(!busy)askHome()};$('rst').onclick=()=>{$('rst').blur();if(!busy)restart()};
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'音效 開':'音效 關';$('snd').setAttribute('aria-pressed',sound);$('snd').blur();if(!sound)speak()};
 function begin(s){if(s){S=Object.assign(fresh(),s)}else S=fresh();P.x=S.x;P.y=S.y;if(hit(P.x,P.y)){P.x=300;P.y=800}hist=[];playing=true;$('title').hidden=true;$('hud').hidden=false;hud()}
 $('start').onclick=()=>{ac();begin();save();intro()};
 let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(old&&old.stage>=1&&((old.clues||[]).length||(old.stars||{})[1])){$('cont').hidden=false;$('cont').onclick=()=>{ac();begin(old)}}
+if(played(old)){$('cont').hidden=false;$('cont').onclick=()=>{ac();begin(old)}}
 $('tart').innerHTML=scene({boy:'curious',mom:'calm',paper:'sheet',pencil:1,bug:1});
 addEventListener('resize',size);size();requestAnimationFrame(frame);
 const hot=window.claude&&window.claude.hot;if(hot){if(hot.snapshot)hot.snapshot(()=>playing?{S:rp?rp.S:S}:{});const st=d=>{if(d&&d.S)begin(d.S)};if(hot.ready)hot.ready(st);else st(hot.data)}
