@@ -242,7 +242,8 @@ function choose(sc,q,opts,o={}){return wait(res=>{let miss=0;const L=o.keep?opts
   else{soft();miss++;if(!o.calm)mood(5);if(a[5])$('pic').querySelector('svg').outerHTML=scene(a[5])}
   $('fb').scrollIntoView({block:'nearest'})})})}
 function award(n,miss){const v=Math.max(1,3-miss);S.stars[n]=Math.max(S.stars[n]||0,v);return v}
-async function done(sc,n,miss,text,cap){const v=award(n,miss);save();chirpStar();await wait(res=>{open(sc,`<h2>第 ${n} 站「${NAMES[n-1]}」完成，共 7 站</h2><p class="stars" aria-label="${v} 顆星">${'★'.repeat(v)}${'☆'.repeat(3-v)}</p><p class="line">${text}</p>${got(n)}${n===7?'<div class="row"><button class="go">繼續</button></div>':goRow()}`,cap,false);bindGo(res)})}
+/* 第 7 站之後同一段劇情還沒結束，所以取消「自動帶到下一站」，否則結束時偵錯卡會再跳出來 */
+async function done(sc,n,miss,text,cap){const v=award(n,miss);save();chirpStar();await wait(res=>{open(sc,`<h2>第 ${n} 站「${NAMES[n-1]}」完成，共 7 站</h2><p class="stars" aria-label="${v} 顆星">${'★'.repeat(v)}${'☆'.repeat(3-v)}</p><p class="line">${text}</p>${got(n)}${n===7?'<div class="row"><button class="go">繼續</button></div>':goRow()}`,cap,false);bindGo(res)});if(n===7)auto=false}
 const chirpStar=()=>tone([523,659,784,1047],.1);
 async function station(f){if(busy)return;auto=false;log=[];pn=0;const my=++run,m=S.mood;try{await f()}catch(e){if(e!==STOP)throw e;S.mood=m;if(rp)rp.stop=1}if(my===run){shut();if(auto){auto=false;const q=nextQ();if(q)visit(q)}}}
 const goRow=()=>rp?'<div class="row"><button class="go">繼續</button></div>':`<div class="fb nx"><b>下一步：${GOAL()[0]}</b>${GOAL()[1]}</div><div class="row"><button class="self">自己走過去</button><button class="go">帶我過去</button></div>`;
